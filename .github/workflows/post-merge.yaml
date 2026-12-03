@@ -119,6 +119,12 @@ jobs:
         env:
           GOARCH: arm64
 
+      - name: Build Linux s390x
+        run: make ci-go-ci-build-linux ci-go-ci-build-linux-static
+        timeout-minutes: 30
+        env:
+          GOARCH: s390x
+
       - name: Check working copy is clean
         # Anything untracked or modified here ends up as "-dirty" in the
         # build commit of the binaries built above.
