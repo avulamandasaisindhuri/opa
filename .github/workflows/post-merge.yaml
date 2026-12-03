@@ -21,7 +21,6 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           token: ${{ secrets.GH_PUSH_TOKEN }} # zizmor: ignore[secrets-outside-env] required to push to protected branch below
-          persist-credentials: true
 
       - name: Generate
         run: make clean generate docs-generate-cli-docs
