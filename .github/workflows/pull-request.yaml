@@ -117,6 +117,10 @@ jobs:
           targets: ci-go-ci-build-linux ci-go-ci-build-linux-static
           arch: amd64
         - os: linux
+          run: [self-hosted, linux, s390x]
+          targets: ci-go-ci-build-linux ci-go-ci-build-linux-static
+          arch: s390x
+        - os: linux
           run: ubuntu-24.04
           targets: ci-go-ci-build-linux ci-go-ci-build-linux-static
           arch: arm64
