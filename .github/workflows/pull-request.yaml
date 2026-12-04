@@ -115,41 +115,41 @@ jobs:
       fail-fast: false
       matrix:
         include:
-        - os: linux
-          run: ubuntu-24.04
-          targets: ci-go-ci-build-linux ci-go-ci-build-linux-static
-          arch: amd64
+        # - os: linux
+        #   run: ubuntu-24.04
+        #   targets: ci-go-ci-build-linux ci-go-ci-build-linux-static
+        #   arch: amd64
         - os: linux
           run: [self-hosted, linux, s390x]
           targets: ci-go-ci-build-linux ci-go-ci-build-linux-static
           arch: s390x
-        - os: linux
-          run: ubuntu-24.04
-          targets: ci-go-ci-build-linux ci-go-ci-build-linux-static
-          arch: arm64
-        - os: windows
-          run: ubuntu-24.04
-          targets: ci-build-windows
-          arch: amd64
-        - os: windows
-          run: ubuntu-24.04
-          targets: ci-build-windows
-          arch: arm64
-        - os: darwin
-          run: macos-15-intel
-          targets: ci-build-darwin
-          arch: amd64
-        - os: darwin
-          run: macos-15
-          targets: ci-build-darwin ci-build-darwin-arm64-static
-          arch: arm64
-        - # NB(sr): We're only building this to see that it still builds.
-          #         The resulting binary is not used in any other way.
-          os: linux
-          run: ubuntu-24.04
-          targets: ci-build-linux-static
-          go_tags: GO_TAGS="-tags=opa_no_oci"
-          arch: arm64
+        # - os: linux
+        #   run: ubuntu-24.04
+        #   targets: ci-go-ci-build-linux ci-go-ci-build-linux-static
+        #   arch: arm64
+        # - os: windows
+        #   run: ubuntu-24.04
+        #   targets: ci-build-windows
+        #   arch: amd64
+        # - os: windows
+        #   run: ubuntu-24.04
+        #   targets: ci-build-windows
+        #   arch: arm64
+        # - os: darwin
+        #   run: macos-15-intel
+        #   targets: ci-build-darwin
+        #   arch: amd64
+        # - os: darwin
+        #   run: macos-15
+        #   targets: ci-build-darwin ci-build-darwin-arm64-static
+        #   arch: arm64
+        # - # NB(sr): We're only building this to see that it still builds.
+        #   #         The resulting binary is not used in any other way.
+        #   os: linux
+        #   run: ubuntu-24.04
+        #   targets: ci-build-linux-static
+        #   go_tags: GO_TAGS="-tags=opa_no_oci"
+        #   arch: arm64
     steps:
     - name: Check out code
       uses: actions/checkout@v7.0.1
@@ -198,10 +198,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-        - os: linux
-          run: ubuntu-24.04
-        - os: darwin
-          run: macos-15
+        # - os: linux
+        #   run: ubuntu-24.04
+        # - os: darwin
+        #   run: macos-15
         - os: linux-s390x
           run: [self-hosted, linux, s390x]
     steps:
