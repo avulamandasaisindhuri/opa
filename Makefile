@@ -388,6 +388,14 @@ build-all-platforms: ci-build-linux ci-build-linux-static ci-build-darwin ci-bui
 .PHONY: image-quick
 image-quick: image-quick-$(GOARCH)
 
+.PHONY: image-s390x
+image-s390x: build
+	$(DOCKER) build \
+		-t $(DOCKER_IMAGE):$(VERSION) \
+		--build-arg BASE=gcr.io/distroless/cc \
+		--platform linux/s390x \
+		.
+
 # % = arch
 .PHONY: image-quick-%
 image-quick-%: ensure-executable-bin
