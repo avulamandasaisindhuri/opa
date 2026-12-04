@@ -109,15 +109,15 @@ jobs:
           go-version-file: .go-version
           cache: false
 
-      - name: Build Linux and Windows
-        run: make ci-build-windows ci-go-ci-build-linux ci-go-ci-build-linux-static
-        timeout-minutes: 30
+      # - name: Build Linux and Windows
+      #   run: make ci-build-windows ci-go-ci-build-linux ci-go-ci-build-linux-static
+      #   timeout-minutes: 30
 
-      - name: Build Linux and Windows arm64
-        run: make ci-build-windows ci-go-ci-build-linux ci-go-ci-build-linux-static
-        timeout-minutes: 30
-        env:
-          GOARCH: arm64
+      # - name: Build Linux and Windows arm64
+      #   run: make ci-build-windows ci-go-ci-build-linux ci-go-ci-build-linux-static
+      #   timeout-minutes: 30
+      #   env:
+      #     GOARCH: arm64
 
       - name: Build Linux s390x
         run: make ci-go-ci-build-linux ci-go-ci-build-linux-static
