@@ -156,6 +156,10 @@ jobs:
       with:
         persist-credentials: false
 
+    - name: Install build deps (s390x)
+      if: matrix.arch == 's390x'
+      run: sudo apt-get update && sudo apt-get install -y make
+      
     - name: Install Go
       uses: actions/setup-go@v7.1.0
       with:
@@ -210,6 +214,10 @@ jobs:
       with:
         persist-credentials: false
 
+    - name: Install build deps (s390x)
+      if: matrix.os == 'linux-s390x'
+      run: sudo apt-get update && sudo apt-get install -y make
+      
     - name: Install Go
       uses: actions/setup-go@v7.1.0
       with:
